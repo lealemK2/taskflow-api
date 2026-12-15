@@ -26,8 +26,17 @@ const PORT = 3000;
 app.use(express.json());
 
 app.get('/', (req: Request, res: Response) => {
-  res.json({ message: 'TaskFlow API is running! LOl 7' });
+  res.json({ message: 'TaskFlow API is running! ' });
 });
+
+app.get( '/api/tasks/:id', (req: Request, res:Response)=>{
+  const task=tasks.find((t)=>t.id===Number(req.params.id));
+  if(!task){
+    return res.status(404).json({message: 'Task not found'});
+  }
+
+  return res.status(200).json(task);
+})
 
 app.get('/api/tasks', (req:Request, res:Response)=>{
   res.json(tasks);
@@ -51,6 +60,91 @@ app.post('/api/tasks',(req: Request, res: Response)=>{
 
 });
 
+app.put('/api/tasks/:id', (req: Request, res: Response) => {
+  const task = tasks.find((t) => t.id === Number(req.params.id));
+
+  if (!task) {
+    return res.status(404).json({ message: 'Task not found' });
+  }
+
+  const { title, completed } = req.body;
+  //validation
+if (
+  (title !== undefined && typeof title !== "string") ||
+  (completed !== undefined && typeof completed !== "boolean")
+  ) {
+  return res.status(400).json({
+    message: 'Invalid input'
+  });
+}
+
+  if (title !== undefined) {
+    task.title = title;
+  }
+
+  if (completed !== undefined) {
+    task.completed = completed;
+  }
+
+  return res.status(200).json(task);
+});
+
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
 });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
