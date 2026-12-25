@@ -69,14 +69,14 @@ app.put('/api/tasks/:id', (req: Request, res: Response) => {
 
   const { title, completed } = req.body;
   //validation
-if (
-  (title !== undefined && typeof title !== "string") ||
-  (completed !== undefined && typeof completed !== "boolean")
-  ) {
-  return res.status(400).json({
-    message: 'Invalid input'
-  });
-}
+  if (
+    (title !== undefined && typeof title !== "string") ||
+    (completed !== undefined && typeof completed !== "boolean")
+  ){
+    return res.status(400).json({
+      message: 'Invalid input'
+    });
+  }
 
   if (title !== undefined) {
     task.title = title;
@@ -87,6 +87,24 @@ if (
   }
 
   return res.status(200).json(task);
+});
+
+app.delete('/api/tasks/:id', (req: Request, res: Response) => {
+    const id = Number(req.params.id);
+
+    const taskIndex = tasks.findIndex(task => task.id === id);
+
+    if (taskIndex === -1) {
+        return res.status(404).json({
+            message: 'Task not found'
+        });
+    }
+
+    tasks.splice(taskIndex, 1);
+
+    return res.status(200).json({
+        message: 'Task deleted successfully'
+    });
 });
 
 app.listen(PORT, () => {
